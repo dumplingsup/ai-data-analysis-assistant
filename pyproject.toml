@@ -1,0 +1,80 @@
+[project]
+name = "ai-data-analysis-assistant"
+version = "0.1.0"
+description = "Natural language-driven data analysis and visualization platform"
+authors = [
+    {name = "Developer", email = "dev@example.com"}
+]
+readme = "README.md"
+requires-python = ">=3.10,<4.0"
+dependencies = [
+    # Core AI/LLM
+    "langchain (>=0.1.0)",
+    "langchain-openai (>=0.1.0)",
+    "langchain-community (>=0.1.0)",
+    "openai (>=1.0.0)",
+
+    # Database
+    "sqlalchemy (>=2.0.0)",
+    "pymysql (>=1.1.0)",
+    "psycopg2-binary (>=2.9.0)",
+
+    # Data Processing & Visualization
+    "plotly (>=5.18.0)",
+    "pandas (>=2.0.0)",
+    "tabulate (>=0.9.0)",
+
+    # Web Framework
+    "fastapi (>=0.109.0)",
+    "uvicorn (>=0.27.0)",
+    "streamlit (>=1.30.0)",
+
+    # Utilities
+    "python-dotenv (>=1.0.0)",
+    "pydantic (>=2.0.0)",
+    "langchain-experimental (>=0.4.1,<0.5.0)",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest (>=8.0.0)",
+    "pytest-asyncio (>=0.23.0)",
+    "pytest-cov (>=4.1.0)",
+    "black (>=24.0.0)",
+    "ruff (>=0.1.0)",
+    "mypy (>=1.8.0)",
+]
+
+[build-system]
+requires = ["poetry-core>=1.0.0"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.poetry]
+packages = [
+    {include = "ai_data_analysis", from = "src"}
+]
+
+[tool.black]
+line-length = 100
+target-version = ['py310']
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.mypy]
+python_version = "3.10"
+warn_return_any = true
+warn_unused_configs = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_functions = ["test_*"]
+
+[dependency-groups]
+dev = [
+    "pytest (>=9.0.2,<10.0.0)",
+    "pytest-asyncio (>=1.3.0,<2.0.0)",
+    "pytest-cov (>=7.0.0,<8.0.0)"
+]
